@@ -1,4 +1,8 @@
-[<img src="https://github.com/opentrack/opentrack/actions/workflows/cmake.yml/badge.svg">](https://github.com/opentrack/opentrack/actions/workflows/cmake.yml)
+# About this fork
+
+This opentrack fork makes it easier to use the [SPARTA](https://github.com/leomccormack/SPARTA) plugins with OSC by providing messages with the `/ypr y p r` format.
+
+The default OSC port setting has also been changed to fit the default value in the SPARTA plugins.
 
 ## Intro
 

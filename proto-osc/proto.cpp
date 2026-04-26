@@ -23,8 +23,7 @@ void osc_proto::pose(const double* data, const double*)
     static constexpr unsigned buffer_size = 1024;
     char buffer[buffer_size] = {};
     osc::OutboundPacketStream p{buffer, buffer_size};
-    auto q = QQuaternion::fromEulerAngles((float)data[Pitch], (float)data[Yaw], (float)-data[Roll]).normalized();
-    p << osc::BeginMessage("/bridge/quat") << q.scalar() << q.x() << q.y() << q.z() << osc::EndMessage;
+    p << osc::BeginMessage("/ypr") << (float)data[Yaw] << (float)data[Pitch] << (float)-data[Roll] << osc::EndMessage;
     sock.writeDatagram(p.Data(), (int)p.Size(), dest, port);
 }
 
